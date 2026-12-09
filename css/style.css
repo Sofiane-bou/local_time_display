@@ -25,16 +25,36 @@ body {
     flex-direction: column;
     justify-content: center;
 }
-.card .time-zone {
+.card .time-zone-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+.card .time-zone-wrapper .time-zone {
     font-size: 40px;
-    text-align: right;
+    /* text-align: right; */
+    margin-right: 20px;
     color: #a0a0a0;
+}
+.card .time-zone-wrapper button {
+    outline: none;
+    border: none;
+    background-color: #dfdfdf;
+    padding: 15px 25px;
+    border-radius: 5px;
+    color: #222;
+    font-size: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.card .time-zone-wrapper button:hover {
+    background-color: #979797;
 }
 .card .time {
     font-size: 100px;
     text-align: right;
     margin-right: 20px;
-    margin-top: -20px;
+    /* margin-top: -20px; */
 }
 .card .date {
     font-size: 30px;
