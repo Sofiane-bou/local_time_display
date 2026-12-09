@@ -1,0 +1,23 @@
+{
+  "name": "local_time_display",
+  "version": "0.0.1",
+  "description": "local time and date display",
+  "homepage": "https://github.com/Sofiane-bou/local_time_display#readme",
+  "bugs": {
+    "url": "https://github.com/Sofiane-bou/local_time_display/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sofiane-bou/local_time_display.git"
+  },
+  "license": "ISC",
+  "author": "Sofiane",
+  "type": "commonjs",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "dayjs": "^1.11.23"
+  }
+}
