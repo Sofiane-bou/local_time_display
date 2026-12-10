@@ -6,7 +6,7 @@ A simple, responsive world clock that displays the current time and date in any 
 ## Preview
 
 <!-- Add a screenshot of your project here -->
-![Local Time Preview](./assets/screenshot.png)
+![Local Time Preview](/assets/sceenshot.png)
 
 ## Features
 
