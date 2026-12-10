@@ -7,11 +7,9 @@ const timeZoneEle = document.querySelector(".time-zone");
 let timeZone = dayjs.tz.guess();
 
 
-const timeZones = Intl.supportedValuesOf('timeZone');
-// console.log(timeZones);
-// console.log(typeof dayjs.tz.guess());
 
-const dropDownEle = document.querySelector("select");
+const timeZones = Intl.supportedValuesOf('timeZone');
+const dropDownEle = document.querySelector("#time-zone-select");
 
 timeZones.forEach(element => {
 
@@ -19,29 +17,29 @@ timeZones.forEach(element => {
     optionEle.value = element;
     optionEle.textContent = element;
 
-    if (element === dayjs.tz.guess()) {
+    if (element === timeZone) {
         optionEle.selected = true;
     }
     dropDownEle.appendChild(optionEle);
 });
 
-updateUi();
-setInterval(updateUi, 1000);
-
-
-function updateUi () {
-    timeZoneEle.textContent = timeZone;
-    timeEle.textContent = dayjs().tz(timeZone).format("HH:mm:ss");
-    // dateEle.textContent = dayjs().format("dddd,D MMMM,YYYY");
-    dateEle.textContent = dayjs().tz(timeZone).format("dddd,D MMMM,YYYY");
-}
 
 const applyBtn = document.querySelector(".apply");
+
 applyBtn.addEventListener("click", function () {
-    const selectedZone = document.querySelector("select");
-    timeZone = selectedZone.value;
+    timeZone = dropDownEle.value;
     MicroModal.close('modal-1');
     updateUi();
 });
 
+function updateUi () {
+    const currentTime = dayjs().tz(timeZone);
+    timeZoneEle.textContent = timeZone;
+    timeEle.textContent = currentTime.format("HH:mm:ss");
+    dateEle.textContent = currentTime.format("dddd, D MMMM, YYYY");
+    timeEle.setAttribute("datetime", currentTime.format("YYYY-MM-DDTHH:mm:ss"));
+}
+
+updateUi();
+setInterval(updateUi, 1000);
 MicroModal.init();
